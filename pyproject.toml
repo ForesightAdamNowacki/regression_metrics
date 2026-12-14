@@ -1,0 +1,95 @@
+[project]
+name = "ml-metrics"
+version = "0.1.0"
+description = "Reusable model evaluation metrics for point regression."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/metrics"]
+
+[dependency-groups]
+dev = [
+    "bandit>=1.9.4",
+    "black>=26.12.0",
+    "isort>=9.0.2",
+    "mypy>=2.4.1",
+    "pandas-stubs>=3.1.2.261202",
+    "pre-commit>=4.7.0",
+    "pylint>=4.1.5",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py313"]
+
+[tool.isort]
+profile = "black"
+line_length = 88
+py_version = 313
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+ignore = ["E501"]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes
+    "I",    # import sorting
+    "N",    # naming conventions
+    "UP",   # Python syntax upgrades
+    "B",    # bug-prone patterns
+    "C4",   # comprehensions
+    "SIM",  # simplifications
+    "PIE",  # miscellaneous improvements
+    "PERF", # performance anti-patterns
+    "RUF",  # Ruff-specific rules
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+pretty = true
+show_error_codes = true
+warn_unreachable = true
+warn_unused_configs = true
+exclude = ["^\\.venv/"]
+
+[tool.pytest.ini_options]
+addopts = "--strict-markers --strict-config"
+testpaths = ["tests"]
+
+[tool.pylint.main]
+py-version = "3.13"
+jobs = 0
+
+[tool.pylint.format]
+max-line-length = 88
+
+[tool.pylint.messages_control]
+disable = [
+    "duplicate-code",
+    "fixme",
+]
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests"]
